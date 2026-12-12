@@ -463,7 +463,7 @@ def write_portolan_tabular_parquet(
         try:
             con.execute(
                 f"""
-                COPY (SELECT * FROM read_csv_auto('{p_in}', ignore_errors=true))
+                COPY (SELECT * FROM read_csv_auto('{p_in}', sample_size=-1, quote='"'))
                 TO '{p_out}' (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 100000);
                 """
             )
